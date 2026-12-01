@@ -51,17 +51,24 @@ body {
 /* Sticky navigation bar remains visible
    while scrolling */
 header {
+    margin-bottom: 60px;
     background-color: var(--light);
     padding: 0.75rem 0;
     position: sticky;
     top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 90px !important;
 }
 
 /* Uses Flexbox to position logo and menu */
 .nav-bar {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+    gap: 20px;
 }
 
 /* Displays navigation links horizontally */
@@ -83,6 +90,7 @@ header {
 /* Main promotional area displayed at the top
    of the website */
 .hero {
+    margin-top: 50px;
     background-color: var(--secondary);
     padding: 3rem 0;
     border-bottom: 4px solid var(--primary);
@@ -129,19 +137,22 @@ header {
     padding-bottom: 1rem;
 }
 
+.product-body {
+    padding: 15px;
+}
+
 /* Defines image container dimensions */
 .product-image {
     width: 100%;
-    height: 600px;
+    height: 300px;
     overflow: hidden;
     border-bottom: 2px solid var(--primary);
 }
 
-/* Ensures products fill image area correctly */
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
     display: block;
 }
@@ -198,22 +209,6 @@ footer {
     box-shadow: 0 6px 18px rgba(0,0,0,0.15);
 }
 
-/* Product image container */
-.product-image {
-    width: 100%;
-    height: 600px;
-    overflow: hidden;
-    border-bottom: 2px solid var(--primary);
-}
-
-/* Ensures images remain responsive */
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
 
 /* Slight zoom effect on image hover */
 .product-image img:hover {
@@ -266,4 +261,255 @@ footer {
 /* Adds a glow effect to the main action button */
 .hero-btn:hover {
     box-shadow: 0 0 12px rgba(255, 203, 5, 0.6);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   Pokémon Style Bubbly Buttons
+======================================== */
+
+.product-btn,
+.hero-btn,
+.contact-submit {
+    background: linear-gradient(135deg, #ffcb05, #ffd633);
+    color: #1b1b1b;
+    border: 3px solid white;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+
+    /* Bubble effect */
+    box-shadow:
+        0 4px 10px rgba(255, 203, 5, 0.4),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Animation */
+.product-btn:hover,
+.hero-btn:hover,
+.contact-submit:hover {
+    background: white;
+    color: #ffcb05;
+    border: 3px solid #ffcb05;
+
+    transform: translateY(-4px) scale(1.05);
+
+    box-shadow:
+        0 8px 15px rgba(255, 203, 5, 0.5),
+        0 0 15px rgba(255, 203, 5, 0.5);
+}
+
+/* Click Animation */
+.product-btn:active,
+.hero-btn:active,
+.contact-submit:active {
+    transform: scale(0.95);
+}
+
+.product-btn,
+.hero-btn,
+.contact-submit {
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   Pokémon Navigation Buttons
+======================================== */
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links li a {
+    background: linear-gradient(135deg, #ffcb05, #ffd633);
+    color: #1b1b1b;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 3px solid white;
+    text-decoration: none;
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 10px rgba(255, 203, 5, 0.3),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links li a:hover {
+    background: white;
+    color: #ffcb05;
+    border-color: #ffcb05;
+
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow:
+        0 8px 15px rgba(255, 203, 5, 0.4),
+        0 0 15px rgba(255, 203, 5, 0.5);
+}
+
+/* Click effect */
+.nav-links li a:active {
+    transform: scale(0.95);
+}
+
+/* ========================================
+   Pokémon Search Bar
+======================================== */
+
+#searchBar {
+    width: 280px;
+    padding: 12px 18px;
+    border: 3px solid #ffcb05;
+    border-radius: 50px;
+    background-color: white;
+    font-size: 16px;
+    outline: none;
+
+    box-shadow:
+        0 4px 10px rgba(255, 203, 5, 0.2),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+}
+
+#searchBar:focus {
+    box-shadow:
+        0 0 12px rgba(255,203,5,0.5);
+    border-color: #ffd633;
+}
+
+/* ========================================
+   Search Button
+======================================== */
+
+.search-btn {
+    background: linear-gradient(135deg, #ffcb05, #ffd633);
+    color: #1b1b1b;
+    border: 3px solid white;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(255,203,5,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: white;
+    color: #ffcb05;
+    border-color: #ffcb05;
+
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow:
+        0 8px 15px rgba(255,203,5,0.4),
+        0 0 15px rgba(255,203,5,0.5);
+}
+
+/* ========================================
+   Add To Cart Buttons
+======================================== */
+
+.product-btn {
+    background: linear-gradient(135deg, #ffcb05, #ffd633);
+    color: #1b1b1b;
+    border: 3px solid white;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+
+    box-shadow:
+        0 4px 10px rgba(255,203,5,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+}
+
+.product-btn:hover {
+    background: white;
+    color: #ffcb05;
+    border-color: #ffcb05;
+
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 8px 15px rgba(255,203,5,0.4),
+        0 0 15px rgba(255,203,5,0.5);
+}
+
+.product-btn:active {
+    transform: scale(0.95);
+}
+
+.search-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.search-container input {
+    margin-right: 10px;
+}
+
+/* ========================================
+   Pokémon Shopping Cart
+======================================== */
+
+.cart-container {
+    background: linear-gradient(135deg, #ffcb05, #ffd633);
+    border: 3px solid white;
+    border-radius: 50px;
+    padding: 12px 20px;
+
+    font-weight: bold;
+    color: #1b1b1b;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow:
+        0 4px 12px rgba(255,203,5,0.4),
+        inset 0 2px 4px rgba(255,255,255,0.6);
+
+    transition: all 0.3s ease;
+
+    cursor: pointer;
+}
+
+.cart-container:hover {
+    background: white;
+    border-color: #ffcb05;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(255,203,5,0.5),
+        0 0 15px rgba(255,203,5,0.6);
+}
+
+.nav-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
 }

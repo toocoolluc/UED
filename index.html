@@ -17,24 +17,38 @@
 <!-- Header section containing logo and navigation menu -->
 <header>
     <div class="container nav-bar">
+<div class="search-container">
 
-        <!-- Official Pokémon-inspired logo -->
-        <div class="logo">
-            <img src="images/pokemon logo.jpg" alt="Pokémon Logo" style="height:60px;">
-        </div>
+    <input type="text"
+           id="searchBar"
+           placeholder="Search Pokémon products...">
 
-        <!-- Mobile navigation menu toggle -->
-        <div class="nav-toggle" id="navToggle">☰</div>
+    <button class="search-btn"
+            onclick="searchProduct()">
+        Search
+    </button>
 
-        <!-- Main website navigation links -->
+</div>
+
+<div class="logo">
+    <img src="images/pokemon logo.jpg"
+         alt="Pokémon Logo">
+</div>
+
         <ul class="nav-links" id="navLinks">
             <li><a href="#hero">Home</a></li>
             <li><a href="#products">Shop</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
+       <div class="cart-container">
+    🛒 Cart
+    <span id="cartCount">0</span>
+</div>
+
     </div>
 </header>
+
 
 <!-- Hero section introduces the website and its purpose -->
 <section class="hero" id="hero">
@@ -61,7 +75,7 @@
     <div class="products-grid">
 
         <!-- Product Card: Bulbasaur Plush -->
-        <article class="product-card">
+        <article class="product-card" id="bulbasaur">
             <div class="product-image">
                 <img src="images/bulbasaur.jpg" alt="Bulbasaur Plush">
             </div>
@@ -80,7 +94,7 @@
         </article>
 
         <!-- Product Card: Trainer Hoodie -->
-        <article class="product-card">
+        <article class="product-card" id ="trainer-hoodie">
             <div class="product-image">
                 <img src="images/pokemon hoodie.jpg" alt="Pikachu Hoodie">
             </div>
@@ -98,7 +112,7 @@
         </article>
 
         <!-- Product Card: Pikachu Plush -->
-        <article class="product-card">
+        <article class="product-card" id="pikachu">
             <div class="product-image">
                 <img src="images/pikachu.jpg" alt="Pikachu Plush">
             </div>
@@ -116,7 +130,7 @@
         </article>
 
         <!-- Product Card: Charmander Plush -->
-        <article class="product-card">
+       <article class="product-card" id="charmander">
             <div class="product-image">
                 <img src="images/charmander.jpg" alt="Charmander Plush">
             </div>
@@ -134,7 +148,7 @@
         </article>
 
         <!-- Product Card: Squirtle Plush -->
-        <article class="product-card">
+      <article class="product-card" id="squirtle">
             <div class="product-image">
                 <img src="images/squirtle.jpg" alt="Squirtle Plush">
             </div>

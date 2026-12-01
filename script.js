@@ -6,20 +6,10 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-// Toggles the navigation menu when the user clicks the menu icon
-navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('show');
-});
-
-
-// ========================================
-// Shopping Cart Functionality
-// ========================================
-
-// Simulates adding a product to the shopping cart
-// Displays a confirmation message to the user
-function addToCart(productName) {
-    alert(productName + ' has been added to your cart (prototype only).');
+if (navToggle) {
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
 }
 
 
@@ -55,7 +45,7 @@ contactForm.addEventListener('submit', function (e) {
     // Checks if the entered email matches a valid format
     if (!emailPattern.test(email)) {
         formMessage.style.color = 'red';
-        formMessage.textContent = 'Please enter a valid email address.';
+        formMessage.textContent = '✗ Please enter an email in the format name@example.com';
         return;
     }
 
@@ -66,4 +56,64 @@ contactForm.addEventListener('submit', function (e) {
 
     // Clears the form fields after successful submission
     contactForm.reset();
+
+
 });
+
+let cartCount = 0;
+
+function addToCart(productName) {
+
+    cartCount++;
+
+    const cartElement =
+        document.getElementById("cartCount");
+
+    if (cartElement) {
+        cartElement.textContent = cartCount;
+    }
+
+    alert(productName + " added to cart!");
+}
+
+function searchProduct() {
+
+    const searchText = document
+        .getElementById("searchBar")
+        .value
+        .toLowerCase();
+
+    const products = document.querySelectorAll(".product-card");
+
+    let found = false;
+
+    products.forEach(product => {
+
+        const title = product
+            .querySelector(".product-title")
+            .textContent
+            .toLowerCase();
+
+        if (title.includes(searchText)) {
+
+            product.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            product.style.border =
+                "4px solid #ffcb05";
+
+            setTimeout(() => {
+                product.style.border =
+                "2px solid #ffcb05";
+            }, 3000);
+
+            found = true;
+        }
+    });
+
+    if (!found) {
+        alert("Product not found.");
+    }
+}
